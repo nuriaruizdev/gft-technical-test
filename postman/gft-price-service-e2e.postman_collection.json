@@ -1,0 +1,533 @@
+{
+  "info": {
+    "_postman_id": "88e0ca5b-8926-40ea-8d3c-06f525226519",
+    "name": "GFT Price Service - E2E",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "747401",
+    "_collection_link": "https://go.postman.co/collection/747401-88e0ca5b-8926-40ea-8d3c-06f525226519?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "prices",
+      "item": [
+        {
+          "name": "E2E - Prices",
+          "item": [
+            {
+              "name": "E2E-01 Prices - 2020-06-14 10:00 - tariff 1 - 35.50",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.environment.set(\"expectedPriceList\", 1);",
+                      "pm.environment.set(\"expectedPrice\", 35.50);",
+                      "",
+                      "",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2020-06-14T10:00:00&productId=35455&brandId=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2020-06-14T10:00:00",
+                      "description": "Application date and time in ISO format (yyyy-MM-ddTHH:mm:ss)"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455",
+                      "description": "Product identifier"
+                    },
+                    {
+                      "key": "brandId",
+                      "value": "1",
+                      "description": "Brand identifier"
+                    }
+                  ]
+                },
+                "description": "Retrieves the applicable price for a product and brand at a specific date and time"
+              },
+              "response": []
+            },
+            {
+              "name": "E2E-02 Prices - 2020-06-14 16:00 - tariff 2 - 25.45",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.environment.set(\"expectedPriceList\", 2);",
+                      "pm.environment.set(\"expectedPrice\", 25.45);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2020-06-14T16:00:00&productId=35455&brandId=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2020-06-14T16:00:00"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455"
+                    },
+                    {
+                      "key": "brandId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2E-03 Prices - 2020-06-14 21:00 - tariff 1 - 35.50",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.environment.set(\"expectedPriceList\", 1);",
+                      "pm.environment.set(\"expectedPrice\", 35.50);",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2020-06-14T21:00:00&productId=35455&brandId=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2020-06-14T21:00:00"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455"
+                    },
+                    {
+                      "key": "brandId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2E-04 Prices - 2020-06-15 10:00 - tariff 3 - 30.50",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.environment.set(\"expectedPriceList\", 3);",
+                      "pm.environment.set(\"expectedPrice\", 30.50);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2020-06-15T10:00:00&productId=35455&brandId=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2020-06-15T10:00:00"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455"
+                    },
+                    {
+                      "key": "brandId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2E-05 Prices - 2020-06-16 21:00 - tariff 4 - 38.95",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.environment.set(\"expectedPriceList\", 4);",
+                      "pm.environment.set(\"expectedPrice\", 38.95);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2020-06-16T21:00:00&productId=35455&brandId=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2020-06-16T21:00:00"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455"
+                    },
+                    {
+                      "key": "brandId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2E-06 Prices - missing brandId - 404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// 1) Status 404",
+                      "pm.test(\"Missing brandId -> 404 Not Found\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "// 2) Parse JSON",
+                      "let json = {};",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  json = pm.response.json();",
+                      "  pm.expect(json).to.be.an(\"object\");",
+                      "});",
+                      "",
+                      "// 3) Validate message (supports several common Spring error formats)",
+                      "pm.test(\"Error contains message\", () => {",
+                      "  const msg =",
+                      "    json.message ||      // tu formato custom típico",
+                      "    json.detail ||       // RFC7807 Problem Details",
+                      "    json.error ||        // algunos handlers",
+                      "    json.title ||        // Problem Details",
+                      "    (Array.isArray(json.errors) ? JSON.stringify(json.errors) : null);",
+                      "",
+                      "  pm.expect(msg, \"No message/detail/error/title/errors found\").to.exist;",
+                      "  pm.expect(String(msg).trim()).to.not.equal(\"\");",
+                      "});",
+                      "",
+                      "// 4) (Opcional) message mentions brandId",
+                      "pm.test(\"Message mentions brandId\", () => {",
+                      "  const msg = String(json.message || json.detail || json.error || json.title || \"\");",
+                      "  pm.expect(msg.toLowerCase()).to.include(\"brand\");",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2020-06-16T21:00:00&productId=35455&brandId=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2020-06-16T21:00:00"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455"
+                    },
+                    {
+                      "key": "brandId",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2E-07 Prices - Not Found - 404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// 1) Status 404",
+                      "pm.test(\"Price not found -> 404 Not Found\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2019-06-16T21:00:00&productId=35455&brandId=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2019-06-16T21:00:00"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455"
+                    },
+                    {
+                      "key": "brandId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2E-08 Prices - Bad Request - 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// 1) Status 400",
+                      "pm.test(\"Missing parameter -> 400 Bad Request\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "// 2) Parse JSON",
+                      "let json = {};",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  json = pm.response.json();",
+                      "  pm.expect(json).to.be.an(\"object\");",
+                      "});",
+                      "",
+                      "// 3) Validate message (supports several common Spring error formats)",
+                      "pm.test(\"Error contains message\", () => {",
+                      "  const msg =",
+                      "    json.message ||      // tu formato custom típico",
+                      "    json.detail ||       // RFC7807 Problem Details",
+                      "    json.error ||        // algunos handlers",
+                      "    json.title ||        // Problem Details",
+                      "    (Array.isArray(json.errors) ? JSON.stringify(json.errors) : null);",
+                      "",
+                      "  pm.expect(msg, \"No message/detail/error/title/errors found\").to.exist;",
+                      "  pm.expect(String(msg).trim()).to.not.equal(\"\");",
+                      "});",
+                      "",
+                      "// 4) (Opcional) message mentions brandId",
+                      "pm.test(\"Message mentions brandId\", () => {",
+                      "  const msg = String(json.message || json.detail || json.error || json.title || \"\");",
+                      "  pm.expect(msg.toLowerCase()).to.include(\"brand\");",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prices?date=2019-06-16T21:00:00&productId=35455",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "prices"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2019-06-16T21:00:00"
+                    },
+                    {
+                      "key": "productId",
+                      "value": "35455"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "if (pm.request.url.getPath && pm.request.url.getPath() === \"/prices\" && pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "",
+                  "  pm.test(\"Contract fields present\", () => {",
+                  "    pm.expect(json).to.have.property(\"productId\");",
+                  "    pm.expect(json).to.have.property(\"brandId\");",
+                  "    pm.expect(json).to.have.property(\"priceList\");",
+                  "    pm.expect(json).to.have.property(\"startDate\");",
+                  "    pm.expect(json).to.have.property(\"endDate\");",
+                  "    pm.expect(json).to.have.property(\"price\");",
+                  "    pm.expect(json).to.have.property(\"curr\");",
+                  "  });",
+                  "",
+                  "  pm.test(\"Business constants\", () => {",
+                  "    pm.expect(json.productId).to.eql(35455);",
+                  "    pm.expect(json.brandId).to.eql(1);",
+                  "    pm.expect(json.curr).to.eql(\"EUR\");",
+                  "  });",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Health returns 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test(\"Status is UP\", () => {",
+                  "  pm.expect(json.status).to.eql(\"UP\");",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
