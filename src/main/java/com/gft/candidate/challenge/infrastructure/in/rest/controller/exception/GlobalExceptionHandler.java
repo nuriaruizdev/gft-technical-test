@@ -1,6 +1,7 @@
-package com.gft.candidate.challenge.adapter.in.web;
+package com.gft.candidate.challenge.infrastructure.in.rest.controller.exception;
 
-import com.gft.candidate.challenge.application.domain.exception.BrandNotFoundException;
+import com.gft.candidate.challenge.domain.exception.BrandNotFoundException;
+import com.gft.candidate.challenge.infrastructure.in.rest.dto.ErrorResponse;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,5 +1,7 @@
-package com.gft.candidate.challenge.adapter.in.web;
+package com.gft.candidate.challenge.infrastructure.in.rest.dto;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -27,7 +29,15 @@ public class PriceResponse {
     @Schema(description = "Currency code", example = "EUR")
     public final String curr;
 
-    public PriceResponse(long productId, long brandId, int priceList, LocalDateTime startDate, LocalDateTime endDate, BigDecimal price, String curr) {
+    @JsonCreator
+    public PriceResponse(
+            @JsonProperty("productId") long productId,
+            @JsonProperty("brandId") long brandId,
+            @JsonProperty("priceList") int priceList,
+            @JsonProperty("startDate") LocalDateTime startDate,
+            @JsonProperty("endDate") LocalDateTime endDate,
+            @JsonProperty("price") BigDecimal price,
+            @JsonProperty("curr") String curr) {
         this.productId = productId;
         this.brandId = brandId;
         this.priceList = priceList;

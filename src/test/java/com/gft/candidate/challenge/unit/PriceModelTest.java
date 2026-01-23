@@ -1,6 +1,6 @@
 package com.gft.candidate.challenge.unit;
 
-import com.gft.candidate.challenge.application.domain.model.Price;
+import com.gft.candidate.challenge.domain.model.Price;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

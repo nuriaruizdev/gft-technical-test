@@ -1,6 +1,7 @@
-package com.gft.candidate.challenge.adapter.out.persistence;
+package com.gft.candidate.challenge.infrastructure.out.persistence.adapter;
 
 import com.gft.candidate.challenge.application.port.out.BrandValidationPort;
+import com.gft.candidate.challenge.infrastructure.out.persistence.repository.BrandJpaRepository;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -1,6 +1,7 @@
-package com.gft.candidate.challenge.adapter.out.persistence;
+package com.gft.candidate.challenge.infrastructure.out.persistence.adapter;
 
-import com.gft.candidate.challenge.application.domain.model.Price;
+import com.gft.candidate.challenge.infrastructure.out.persistence.repository.PriceJpaRepository;
+import com.gft.candidate.challenge.domain.model.Price;
 import com.gft.candidate.challenge.application.port.out.PriceQueryPort;
 import org.springframework.stereotype.Component;
 

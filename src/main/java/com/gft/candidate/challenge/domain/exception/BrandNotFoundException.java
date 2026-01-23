@@ -1,4 +1,4 @@
-package com.gft.candidate.challenge.application.domain.exception;
+package com.gft.candidate.challenge.domain.exception;
 
 public class BrandNotFoundException extends RuntimeException {
     public BrandNotFoundException(Long brandId) {

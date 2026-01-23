@@ -1,4 +1,4 @@
-package com.gft.candidate.challenge.adapter.out.persistence;
+package com.gft.candidate.challenge.infrastructure.out.persistence.entity;
 
 import jakarta.persistence.*;
 

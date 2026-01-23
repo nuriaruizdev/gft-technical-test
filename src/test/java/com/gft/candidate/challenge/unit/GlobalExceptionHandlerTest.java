@@ -1,7 +1,7 @@
 package com.gft.candidate.challenge.unit;
 
-import com.gft.candidate.challenge.adapter.in.web.ErrorResponse;
-import com.gft.candidate.challenge.adapter.in.web.GlobalExceptionHandler;
+import com.gft.candidate.challenge.infrastructure.in.rest.dto.ErrorResponse;
+import com.gft.candidate.challenge.infrastructure.in.rest.controller.exception.GlobalExceptionHandler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

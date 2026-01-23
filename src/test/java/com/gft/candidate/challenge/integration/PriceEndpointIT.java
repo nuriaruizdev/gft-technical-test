@@ -12,12 +12,13 @@ import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-import com.gft.candidate.challenge.adapter.in.web.PriceResponse;
+import com.gft.candidate.challenge.infrastructure.in.rest.dto.PriceResponse;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -30,12 +31,13 @@ class PriceEndpointIT {
     @Autowired
     WebApplicationContext wac;
 
-    @Autowired
     ObjectMapper objectMapper;
 
     @BeforeEach
     void setUp() {
         this.mockMvc = MockMvcBuilders.webAppContextSetup(this.wac).build();
+        this.objectMapper = new ObjectMapper();
+        this.objectMapper.registerModule(new JavaTimeModule());
     }
 
     private void expect(String isoDate, long productId, long brandId, int expectedPriceList, BigDecimal expectedPrice) throws Exception {

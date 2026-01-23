@@ -1,7 +1,9 @@
-package com.gft.candidate.challenge.adapter.in.web;
+package com.gft.candidate.challenge.infrastructure.in.rest.controller;
 
-import com.gft.candidate.challenge.application.port.in.GetApplicablePriceUseCase;
-import com.gft.candidate.challenge.application.port.in.PriceDto;
+import com.gft.candidate.challenge.domain.model.Price;
+import com.gft.candidate.challenge.infrastructure.in.rest.dto.ErrorResponse;
+import com.gft.candidate.challenge.infrastructure.in.rest.dto.PriceResponse;
+import com.gft.candidate.challenge.application.port.in.GetApplicablePricePort;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -25,9 +27,9 @@ import java.time.LocalDateTime;
 @Tag(name = "Price", description = "Price query operations")
 public class PriceController {
 
-    private final GetApplicablePriceUseCase getApplicablePriceUseCase;
+    private final GetApplicablePricePort getApplicablePriceUseCase;
 
-    public PriceController(GetApplicablePriceUseCase getApplicablePriceUseCase) {
+    public PriceController(GetApplicablePricePort getApplicablePriceUseCase) {
         this.getApplicablePriceUseCase = getApplicablePriceUseCase;
     }
 
@@ -69,15 +71,15 @@ public class PriceController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    private PriceResponse toResponse(PriceDto dto) {
+    private PriceResponse toResponse(Price price) {
         return new PriceResponse(
-                dto.getProductId(),
-                dto.getBrandId(),
-                dto.getPriceList(),
-                dto.getStartDate(),
-                dto.getEndDate(),
-                dto.getPrice(),
-                dto.getCurrency()
+                price.getProductId(),
+                price.getBrandId(),
+                price.getPriceList(),
+                price.getStartDate(),
+                price.getEndDate(),
+                price.getPrice(),
+                price.getCurrency()
         );
     }
 }

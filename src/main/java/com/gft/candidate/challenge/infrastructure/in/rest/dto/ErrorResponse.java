@@ -1,4 +1,4 @@
-package com.gft.candidate.challenge.adapter.in.web;
+package com.gft.candidate.challenge.infrastructure.in.rest.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 

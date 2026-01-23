@@ -1,8 +1,8 @@
 package com.gft.candidate.challenge.web;
 
-import com.gft.candidate.challenge.adapter.in.web.PriceController;
-import com.gft.candidate.challenge.application.port.in.GetApplicablePriceUseCase;
-import com.gft.candidate.challenge.application.port.in.PriceDto;
+import com.gft.candidate.challenge.domain.model.Price;
+import com.gft.candidate.challenge.infrastructure.in.rest.controller.PriceController;
+import com.gft.candidate.challenge.application.port.in.GetApplicablePricePort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -21,8 +21,8 @@ class PriceControllerSliceTest {
     @Test
     @DisplayName("Controller returns 200 and price body when service returns a price")
     void controllerReturnsPrice() throws Exception {
-        PriceDto dto = new PriceDto(1L, 35455L, 1, LocalDateTime.parse("2020-06-14T00:00:00"), LocalDateTime.parse("2020-12-31T23:59:59"), new BigDecimal("35.50"), "EUR");
-        GetApplicablePriceUseCase stubUseCase = (brandId, productId, date) -> Optional.of(dto);
+        Price price = new Price(1L, 35455L, 1, LocalDateTime.parse("2020-06-14T00:00:00"), LocalDateTime.parse("2020-12-31T23:59:59"), 0, new BigDecimal("35.50"), "EUR");
+        GetApplicablePricePort stubUseCase = (brandId, productId, date) -> Optional.of(price);
         PriceController controller = new PriceController(stubUseCase);
         MockMvc mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
 
@@ -43,7 +43,7 @@ class PriceControllerSliceTest {
     @Test
     @DisplayName("Controller returns 404 when no price found")
     void controllerReturnsNotFound() throws Exception {
-        GetApplicablePriceUseCase stubUseCase = (brandId, productId, date) -> Optional.empty();
+        GetApplicablePricePort stubUseCase = (brandId, productId, date) -> Optional.empty();
         PriceController controller = new PriceController(stubUseCase);
         MockMvc mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
 
@@ -58,7 +58,7 @@ class PriceControllerSliceTest {
     @Test
     @DisplayName("Controller validates required parameters")
     void controllerValidatesParameters() throws Exception {
-        GetApplicablePriceUseCase stubUseCase = (brandId, productId, date) -> Optional.empty();
+        GetApplicablePricePort stubUseCase = (brandId, productId, date) -> Optional.empty();
         PriceController controller = new PriceController(stubUseCase);
         MockMvc mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
 

@@ -1,9 +1,8 @@
 package com.gft.candidate.challenge.unit;
 
-import com.gft.candidate.challenge.application.domain.exception.BrandNotFoundException;
-import com.gft.candidate.challenge.application.domain.model.Price;
-import com.gft.candidate.challenge.application.domain.service.PriceService;
-import com.gft.candidate.challenge.application.port.in.PriceDto;
+import com.gft.candidate.challenge.domain.exception.BrandNotFoundException;
+import com.gft.candidate.challenge.domain.model.Price;
+import com.gft.candidate.challenge.application.usecases.GetApplicablePriceUseCase;
 import com.gft.candidate.challenge.application.port.out.BrandValidationPort;
 import com.gft.candidate.challenge.application.port.out.PriceQueryPort;
 import org.junit.jupiter.api.DisplayName;
@@ -38,9 +37,9 @@ class PriceServiceTest {
 
         BrandValidationPort brandValidation = brandId -> true;
         PriceQueryPort stubPort = (brandId, productId, date) -> Arrays.asList(lowPriority, highPriority);
-        PriceService priceService = new PriceService(stubPort, brandValidation);
+        GetApplicablePriceUseCase getApplicablePriceUseCase = new GetApplicablePriceUseCase(stubPort, brandValidation);
 
-        Optional<PriceDto> result = priceService.getApplicablePrice(1L, 35455L, LocalDateTime.now());
+        Optional<Price> result = getApplicablePriceUseCase.getApplicablePrice(1L, 35455L, LocalDateTime.now());
 
         assertTrue(result.isPresent());
         assertEquals(1L, result.get().getBrandId());
@@ -54,9 +53,9 @@ class PriceServiceTest {
     void returnsEmptyWhenNone() {
         BrandValidationPort brandValidation = brandId -> true;
         PriceQueryPort stubPort = (brandId, productId, date) -> Collections.emptyList();
-        PriceService priceService = new PriceService(stubPort, brandValidation);
+        GetApplicablePriceUseCase getApplicablePriceUseCase = new GetApplicablePriceUseCase(stubPort, brandValidation);
 
-        Optional<PriceDto> result = priceService.getApplicablePrice(1L, 35455L, LocalDateTime.now());
+        Optional<Price> result = getApplicablePriceUseCase.getApplicablePrice(1L, 35455L, LocalDateTime.now());
 
         assertTrue(result.isEmpty());
     }
@@ -73,9 +72,9 @@ class PriceServiceTest {
 
         BrandValidationPort brandValidation = brandId -> true;
         PriceQueryPort stubPort = (brandId, productId, date) -> Collections.singletonList(singlePrice);
-        PriceService priceService = new PriceService(stubPort, brandValidation);
+        GetApplicablePriceUseCase getApplicablePriceUseCase = new GetApplicablePriceUseCase(stubPort, brandValidation);
 
-        Optional<PriceDto> result = priceService.getApplicablePrice(1L, 35455L, LocalDateTime.now());
+        Optional<Price> result = getApplicablePriceUseCase.getApplicablePrice(1L, 35455L, LocalDateTime.now());
 
         assertTrue(result.isPresent());
         assertEquals(new BigDecimal("15.00"), result.get().getPrice());
@@ -100,9 +99,9 @@ class PriceServiceTest {
 
         BrandValidationPort brandValidation = brandId -> true;
         PriceQueryPort stubPort = (brandId, productId, date) -> Arrays.asList(priority0, priority1);
-        PriceService priceService = new PriceService(stubPort, brandValidation);
+        GetApplicablePriceUseCase getApplicablePriceUseCase = new GetApplicablePriceUseCase(stubPort, brandValidation);
 
-        Optional<PriceDto> result = priceService.getApplicablePrice(1L, 35455L, LocalDateTime.parse("2020-06-14T16:00:00"));
+        Optional<Price> result = getApplicablePriceUseCase.getApplicablePrice(1L, 35455L, LocalDateTime.parse("2020-06-14T16:00:00"));
 
         assertTrue(result.isPresent());
         assertEquals(2, result.get().getPriceList());
@@ -114,11 +113,11 @@ class PriceServiceTest {
     void throwsExceptionWhenBrandNotFound() {
         BrandValidationPort brandValidation = brandId -> false; // Brand no existe
         PriceQueryPort stubPort = (brandId, productId, date) -> Collections.emptyList();
-        PriceService priceService = new PriceService(stubPort, brandValidation);
+        GetApplicablePriceUseCase getApplicablePriceUseCase = new GetApplicablePriceUseCase(stubPort, brandValidation);
 
         BrandNotFoundException exception = assertThrows(
             BrandNotFoundException.class,
-            () -> priceService.getApplicablePrice(999L, 35455L, LocalDateTime.now())
+            () -> getApplicablePriceUseCase.getApplicablePrice(999L, 35455L, LocalDateTime.now())
         );
 
         assertEquals("Brand with id 999 not found", exception.getMessage());
@@ -133,12 +132,12 @@ class PriceServiceTest {
         };
 
         BrandValidationPort brandValidation = brandId -> false;
-        PriceService priceService = new PriceService(stubPort, brandValidation);
+        GetApplicablePriceUseCase getApplicablePriceUseCase = new GetApplicablePriceUseCase(stubPort, brandValidation);
 
         // Debe lanzar BrandNotFoundException antes de intentar buscar precios
         assertThrows(
             BrandNotFoundException.class,
-            () -> priceService.getApplicablePrice(999L, 35455L, LocalDateTime.now())
+            () -> getApplicablePriceUseCase.getApplicablePrice(999L, 35455L, LocalDateTime.now())
         );
     }
 }

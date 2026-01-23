@@ -1,4 +1,4 @@
-package com.gft.candidate.challenge.application.domain.model;
+package com.gft.candidate.challenge.domain.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

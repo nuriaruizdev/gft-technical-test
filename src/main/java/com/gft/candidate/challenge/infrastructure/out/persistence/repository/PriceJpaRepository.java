@@ -1,5 +1,6 @@
-package com.gft.candidate.challenge.adapter.out.persistence;
+package com.gft.candidate.challenge.infrastructure.out.persistence.repository;
 
+import com.gft.candidate.challenge.infrastructure.out.persistence.entity.PriceEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

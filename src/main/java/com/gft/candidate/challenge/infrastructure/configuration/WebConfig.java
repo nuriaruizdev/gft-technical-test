@@ -1,4 +1,4 @@
-package com.gft.candidate.challenge.configuration;
+package com.gft.candidate.challenge.infrastructure.configuration;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
