@@ -42,26 +42,112 @@ API REST para consultar precios aplicables de productos según fecha, producto y
 
 ## 🏗 Arquitectura
 
-Implementación de **Arquitectura Hexagonal (Ports & Adapters)**:
+Implementación de **Arquitectura Hexagonal (Ports & Adapters)** con **3 capas claramente separadas**:
+
+### Estructura de Paquetes
 
 ```
 src/main/java/com/gft/candidate/challenge/
-├── adapter/
-│   ├── in/
-│   │   └── web/              # Controladores REST
-│   └── out/
-│       └── persistence/       # Adaptadores JPA
-├── application/
-│   ├── domain/
-│   │   ├── model/            # Entidades de dominio
-│   │   └── service/          # Servicios de dominio
-│   └── port/
-│       ├── in/               # Puertos de entrada (use cases)
-│       └── out/              # Puertos de salida (interfaces)
-└── configuration/            # Configuración Spring
+│
+├── domain/                                    # 🔵 CAPA DE DOMINIO
+│   ├── model/
+│   │   └── Price.java                         # Entidad de dominio (POJO puro)
+│   └── exception/
+│       └── BrandNotFoundException.java        # Excepciones de dominio
+│
+├── application/                               # 🟢 CAPA DE APLICACIÓN
+│   ├── port/
+│   │   ├── in/
+│   │   │   └── GetApplicablePricePort.java    # Puerto de entrada (use case)
+│   │   └── out/
+│   │       ├── PriceQueryPort.java            # Puerto de salida (repositorio)
+│   │       └── BrandValidationPort.java       # Puerto de salida (validación)
+│   └── usecases/
+│       └── GetApplicablePriceUseCase.java     # Implementación del caso de uso
+│
+└── infrastructure/                            # 🟡 CAPA DE INFRAESTRUCTURA
+    ├── in/
+    │   └── rest/
+    │       ├── controller/
+    │       │   └── PriceController.java       # Adaptador REST (entrada)
+    │       │   └── exception/
+    │       │       └── GlobalExceptionHandler.java
+    │       └── dto/
+    │           ├── PriceResponse.java         # DTO de respuesta HTTP
+    │           └── ErrorResponse.java         # DTO de error HTTP
+    ├── out/
+    │   └── persistence/
+    │       ├── adapter/
+    │       │   ├── PriceQueryAdapter.java     # Adaptador JPA (salida)
+    │       │   └── BrandValidationAdapter.java
+    │       ├── entity/
+    │       │   ├── PriceEntity.java           # Entidad JPA
+    │       │   └── BrandEntity.java           # Entidad JPA
+    │       └── repository/
+    │           ├── PriceJpaRepository.java    # Repositorio Spring Data
+    │           └── BrandJpaRepository.java    # Repositorio Spring Data
+    └── configuration/
+        └── WebConfig.java                     # Configuración Spring MVC
 ```
 
-**Validada con ArchUnit** para garantizar la separación correcta de capas.
+### Principios de las 3 Capas
+
+#### 1️⃣ **DOMAIN** (Dominio)
+- ✅ Contiene **lógica de negocio pura**
+- ✅ Entidades y objetos de valor (POJOs sin anotaciones de framework)
+- ✅ Excepciones de dominio
+- ❌ **NO depende** de ninguna capa
+- ❌ **SIN** anotaciones de Spring, JPA, Jackson, etc.
+
+#### 2️⃣ **APPLICATION** (Aplicación)
+- ✅ Define **puertos de entrada** (interfaces de casos de uso)
+- ✅ Define **puertos de salida** (interfaces que el dominio necesita)
+- ✅ Implementa **casos de uso** (orquestación de dominio)
+- ✅ Solo depende de **domain**
+- ❌ **NO conoce** detalles de REST, JPA, etc.
+
+#### 3️⃣ **INFRASTRUCTURE** (Infraestructura)
+- ✅ **Adaptadores de entrada**: Controllers REST, eventos, mensajería
+- ✅ **Adaptadores de salida**: Repositorios JPA, clientes HTTP, etc.
+- ✅ Implementa los **puertos** definidos en application
+- ✅ Contiene **detalles técnicos**: anotaciones JPA, configuración Spring
+- ✅ Depende de **application** y **domain**
+
+### Flujo de Datos
+
+```
+HTTP Request
+    ↓
+[PriceController] (Infrastructure - Adapter IN)
+    ↓
+[GetApplicablePricePort] (Application - Port IN)
+    ↓
+[GetApplicablePriceUseCase] (Application - Use Case)
+    ↓
+[PriceQueryPort] (Application - Port OUT)
+    ↓
+[PriceQueryAdapter] (Infrastructure - Adapter OUT)
+    ↓
+[PriceJpaRepository] (Infrastructure - Spring Data)
+    ↓
+Database (H2)
+```
+
+### Validación con ArchUnit
+
+La arquitectura está **validada automáticamente** con ArchUnit en cada build:
+
+- ✅ Domain no depende de ninguna capa
+- ✅ Application solo depende de domain
+- ✅ Infrastructure depende de application y domain
+- ✅ Ports (interfaces) están en application
+- ✅ Adapters (implementaciones) están en infrastructure
+- ✅ Domain no tiene anotaciones de frameworks
+
+Ejecutar tests de arquitectura:
+```bash
+./mvnw test -Dtest=ArchitectureTest
+```
 
 ---
 
